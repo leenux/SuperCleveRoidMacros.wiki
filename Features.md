@@ -24,6 +24,25 @@ Auto-learns debuff durations from your casts. 335+ spells pre-configured.
 - Shared debuffs (Sunder, Faerie Fire) are detected from any source
 - [Cursive](https://github.com/pepopo978/Cursive) provides GUID-based tracking with better accuracy (handles target switching, pending casts, debuff cap)
 
+## NPC Danger / Static Immunities (DB)
+
+Pre-built creature lists from the world DB (`gen_npc_traits.py` → `NpcTraits.lua`). Match by creature ID (SuperWoW / ClassicAPI) with name fallback. Distinct from runtime-learned `[immune:]`.
+
+| Conditional | Meaning |
+|-------------|---------|
+| `[danger:fear]` | NPC can cast Fear/Horror — Fear Ward / Tremor Totem |
+| `[danger:disarm]` | NPC can cast Disarm — weapon chain |
+| `[npcimmune:disarm\|fear\|bleed\|poison\|taunt]` | DB marks immune (mechanic mask / type rules) |
+| `[nodanger:…]` / `[nonpcimmune:…]` | Negated forms |
+
+```lua
+/cast [danger:fear] Fear Ward
+/cast [nonpcimmune:bleed] Rend
+/cast [nonpcimmune:taunt] Taunt
+```
+
+**poison** = Nature school immune **or** creature type Undead/Mechanical (poison has no DBC mechanic). Regenerate after DB updates: `python addons/SuperCleveRoidMacros/gen_npc_traits.py`.
+
 ## Ranged Clip Prevention
 
 Prevents cast-time spells from delaying your next ranged auto-shot.

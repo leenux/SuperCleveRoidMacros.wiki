@@ -2,6 +2,8 @@
 
 Auto-learns NPC immunities from combat. When a spell fails with "immune", the addon remembers it for that NPC.
 
+For **pre-built DB lists** (creature ID), use `[npcimmune:bleed|disarm|fear|poison|taunt]` / `[danger:fear|disarm]` instead — see [Features](Features) and [Conditionals](Conditionals). Those do not replace learned `[immune:]`.
+
 ## Using `[noimmune]`
 
 | Usage | What it checks |

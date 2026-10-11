@@ -54,6 +54,8 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `nextslamclip` / `nonextslamclip` | Instant now will/won't cause next Slam to clip | ✅ | — | `[nonextslamclip]` | | SP_SwingTimer |
 | `rangedclip` / `norangedclip` | Hunter: block during Auto Shot aim windup (`GetCurrentCastingInfo`); else cast-time uses SP_SwingTimer remaining≥cast | ✅ | — | `[norangedclip]` | | SuperWoW/Nampower (hunter) / SP_SwingTimer |
 | `midshot` / `nomidshot` | Auto Shot aim windup (`GetCurrentCastingInfo` casting=1, id 75) | ✅ | — | `[nomidshot]` | | SuperWoW/Nampower |
+| `danger` / `nodanger` | Target NPC casts fear/horror or disarm (DB spell lists / AI). Kind required: `fear`, `disarm` | ✅ | — | `[danger:fear]` `[danger:disarm]` `[danger:fear:focus]` | | SuperWoW `UnitCreatureID` preferred |
+| `npcimmune` / `nonpcimmune` | DB static immunities (`disarm`/`fear`/`bleed`/`poison`/`taunt`). Not the same as learned `[immune:]` | ✅ | — | `[npcimmune:bleed]` `[nonpcimmune:taunt]` | | SuperWoW `UnitCreatureID` preferred |
 | `rangedtimer` | Ranged swing timer % elapsed | ✅ | ✅ | `[rangedtimer:>80]` | | SP_SwingTimer |
 | `notarget` | Player has no target | — | — | `[notarget]` | | |
 | `ohimbue` | Off hand has temporary imbue | ✅ | ✅ | `[noohimbue]` `[ohimbue:Crippling_Poison]` | | |
