@@ -52,8 +52,8 @@ These always evaluate against the player. Cannot be redirected with `@unit`.
 | `myrawhp` | Player raw HP value | — | ✅ | `[myrawhp:>1000]` | | |
 | `myrawpower` | Player raw power value | — | ✅ | `[myrawpower:>=40]` | | |
 | `nextslamclip` / `nonextslamclip` | Instant now will/won't cause next Slam to clip | ✅ | — | `[nonextslamclip]` | | SP_SwingTimer |
-| `rangedclip` / `norangedclip` | Won't start a shot during Quiver auto windup; without Quiver, cast-time uses SP_SwingTimer remaining≥cast | ✅ | — | `[norangedclip]` | | Quiver (preferred) / SP_SwingTimer |
-| `midshot` / `nomidshot` | Quiver auto-shot windup (shooting, not reloading) | ✅ | — | `[nomidshot]` | | Quiver |
+| `rangedclip` / `norangedclip` | Hunter: block during Auto Shot aim windup (`GetCurrentCastingInfo`); else cast-time uses SP_SwingTimer remaining≥cast | ✅ | — | `[norangedclip]` | | SuperWoW/Nampower (hunter) / SP_SwingTimer |
+| `midshot` / `nomidshot` | Auto Shot aim windup (`GetCurrentCastingInfo` casting=1, id 75) | ✅ | — | `[nomidshot]` | | SuperWoW/Nampower |
 | `rangedtimer` | Ranged swing timer % elapsed | ✅ | ✅ | `[rangedtimer:>80]` | | SP_SwingTimer |
 | `notarget` | Player has no target | — | — | `[notarget]` | | |
 | `ohimbue` | Off hand has temporary imbue | ✅ | ✅ | `[noohimbue]` `[ohimbue:Crippling_Poison]` | | |

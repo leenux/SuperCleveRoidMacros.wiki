@@ -26,14 +26,14 @@ Auto-learns debuff durations from your casts. 335+ spells pre-configured.
 
 ## Ranged Clip Prevention
 
-Prevents cast-time spells from delaying your next ranged auto-shot. Requires SP_SwingTimer.
+Prevents cast-time spells from delaying your next ranged auto-shot.
 
 ```lua
 /cast [norangedclip] Aimed Shot    -- Only cast if it won't clip auto-shot
 /cast Auto Shot                    -- Fall back to auto
 ```
 
-With Quiver, `[norangedclip]` matches CastNoClip: true whenever auto-shot is not in windup (`PredMidShot`). Aimed/Steady may exceed weapon speed, so a remaining≥cast check would permanently block them during a normal reload. Without Quiver, cast-time spells fall back to SP_SwingTimer remaining ≥ cast time.
+For hunters with SuperWoW/Nampower `GetCurrentCastingInfo`, `[norangedclip]` matches CastNoClip: true whenever Auto Shot is **not** in aim windup (`casting=1`, auto/vis id 75). Aimed/Steady may exceed weapon speed, so a remaining≥cast check would permanently block them during a normal reload. `[midshot]` / `[nomidshot]` expose that same windup flag. Without `GetCurrentCastingInfo`, cast-time spells fall back to SP_SwingTimer remaining ≥ cast time.
 
 `[rangedclip]` is the negated form (true when casting WOULD clip).
 
